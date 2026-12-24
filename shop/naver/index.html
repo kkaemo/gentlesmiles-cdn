@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>네이버에 올리기</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="https://kkaemo.github.io/gentlesmiles-cdn/shop/img/ssorec-mark.png">
+<style>
+  @font-face { font-family: "Paperlogy"; src: url("https://kkaemo.github.io/gentlesmiles-cdn/shop/fonts/Paperlogy-8ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Freesentation"; src: url("https://kkaemo.github.io/gentlesmiles-cdn/shop/fonts/Freesentation-5Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  :root { --ink: #1d1d1f; --sub: #55555a; --face: #f5f5f7; --accent: #0083CA; --deep: #0067AC; --head: "Paperlogy", "Pretendard", "Malgun Gothic", sans-serif; --body: "Freesentation", "Pretendard", "Malgun Gothic", sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: var(--body); font-weight: 500; font-size: 17px; line-height: 1.4; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+  main { max-width: 640px; margin: 0 auto; padding: 44px 20px calc(120px + env(safe-area-inset-bottom)); text-align: center; }
+  h1, h2, .btn, .no { font-family: var(--head); font-weight: 800; letter-spacing: -.04em; }
+  h1 { font-size: clamp(38px, 11vw, 56px); line-height: 1.08; margin: 0 0 10px; }
+  h2 { font-size: 24px; line-height: 1.24; margin: 0; }
+  .lead { color: var(--sub); margin: 0 0 32px; }
+  .card { background: var(--face); border-radius: 24px; padding: 26px 20px; margin: 0 0 16px; display: grid; gap: 14px; justify-items: center; }
+  .card img { width: 132px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; background: #e6e6ea; }
+  .no { font-size: 14px; color: var(--deep); }
+  .steps { display: grid; gap: 10px; width: 100%; max-width: 420px; }
+  .btn { width: 100%; min-height: 54px; padding: 8px 18px; border-radius: 999px; border: 0; background: #fff; color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--accent); font-size: 17px; cursor: pointer; }
+  .btn.main { background: var(--deep); color: #fff; box-shadow: none; }
+  .btn.ok { background: #e4f3fb; box-shadow: none; }
+  .btn:focus-visible, summary:focus-visible, label:focus-within { outline: 3px solid #20C4F4; outline-offset: 2px; }
+  .hint { color: var(--sub); font-size: 15px; margin: 0; }
+  details { width: 100%; max-width: 420px; }
+  summary { cursor: pointer; padding: 12px; color: var(--deep); min-height: 44px; }
+  details > .steps { margin-top: 6px; }
+  pre { white-space: pre-wrap; text-align: left; background: #fff; border-radius: 16px; padding: 16px; margin: 0; font: inherit; font-size: 15px; }
+  label { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 16px; cursor: pointer; }
+  input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--deep); flex: none; }
+  .card.done { padding: 10px 20px; gap: 0; } .card.done > :not(.fin):not(.mini) { display: none; } .mini { display: none; } .card.done .mini { display: block; color: var(--sub); }
+  ol { text-align: left; margin: 0; padding-left: 22px; max-width: 420px; display: grid; gap: 10px; }
+  a { color: var(--deep); }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 60px); visibility: hidden; opacity: 0; background: var(--ink); color: #fff; padding: 14px 22px; border-radius: 999px; font-size: 16px; transition: transform .25s, opacity .25s; width: max-content; max-width: calc(100vw - 32px); }
+  .toast.on { transform: translate(-50%, 0); visibility: visible; opacity: 1; }
+  .big { margin-top: 40px; }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>네이버에 올리기</h1>
+  <p class="lead" id="lead"></p>
+  <div id="list"></div>
+  <section class="card big" id="week">
+    <h2>컴퓨터에서 일주일치 한 번에</h2>
+    <p class="hint">네이버가 직접 제공하는 「여러 개 올리기」와 「등록 예약」을 쓰는 방법이에요. 예약은 최대 30일까지 돼요.</p>
+    <div class="steps"><button class="btn" id="all" type="button">안 올린 영상 모두 저장</button></div>
+    <ol>
+      <li><a href="https://clipcreators.naver.com/" target="_blank" rel="noopener">클립 크리에이터</a> 로그인 → 업로드 → 동영상 업로드 → 저장한 영상을 한꺼번에 선택</li>
+      <li>영상마다 이 페이지의 「설명만 복사」 → 붙여 넣기 → 정보 태그에 쇼핑커넥트 링크</li>
+      <li>공개 설정에서 등록 예약 → 카드에 적힌 추천 시각 넣기</li>
+    </ol>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const ITEMS = [];
+const KEY = 'ssorec-naver';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+let st = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) n === 'on' ? e.addEventListener('click', v) : n in e && n !== 'for' ? e[n] = v : e.setAttribute(n, v); e.append(...k.filter(Boolean)); return e; };
+let timer;
+const toast = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 2600); };
+async function copy(text, html) {
+  try {
+    if (html && window.ClipboardItem) { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]); return true; }
+    await navigator.clipboard.writeText(text); return true;
+  } catch {
+    const a = el('textarea', { value: text }); a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok;
+  }
+}
+const down = (u) => { const a = el('a', { href: u, download: '' }); document.body.append(a); a.click(); a.remove(); };
+const btn = (label, fn, cls = '') => el('button', { type: 'button', className: 'btn ' + cls, on: async (e) => { const b = e.currentTarget; const m = await fn(); if (m) { b.classList.add('ok'); b.classList.remove('main'); toast(m); } } }, label);
+const said = async (t, m, html) => (await copy(t, html)) ? m : '복사가 안 됐어요. 아래 글을 길게 눌러 복사해 주세요';
+const slot = (i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 저녁 7시'; };
+function card(x, i, first) {
+  const s = st[x.id] || {};
+  const set = (k, v) => { st[x.id] = { ...(st[x.id] || {}), [k]: v }; save(); draw(); };
+  const desc = s.blog && x.descBlog ? x.descBlog : x.desc;
+  const pin = s.blog && x.pinBlog ? x.pinBlog : x.pin;
+  const box = el('article', { className: 'card' + (s.done ? ' done' : '') },
+    el('p', { className: 'mini' }, (x.no ? x.no + '번 ' : '') + x.name),
+    x.thumb ? el('img', { src: x.thumb, alt: '', loading: 'lazy' }) : null,
+    el('div', {}, el('div', { className: 'no' }, x.no ? x.no + '번' : ''), el('h2', {}, x.name)),
+    el('div', { className: 'steps' },
+      btn('① 영상 저장 + 설명 복사', async () => { const m = await said(desc, '영상 저장 중 · 설명은 복사됐어요. 네이버 클립에 붙여 넣으세요'); down(x.video); return m; }, first ? 'main' : ''),
+      x.link ? btn('② 쇼핑커넥트 링크 복사', () => said(x.link, '링크 복사됨 · 정보 태그 → 쇼핑커넥트에 넣으세요')) : null,
+      btn((x.link ? '③' : '②') + ' 첫 댓글 복사', () => said(pin, '첫 댓글 복사됨 · 올린 뒤 댓글로 쓰고 고정하세요'))),
+    x.link ? null : el('p', { className: 'hint' }, '쇼핑커넥트 링크가 없어서 상품 연결 없이 올라가요.'),
+    /iPhone|iPad/.test(navigator.userAgent) ? el('p', { className: 'hint' }, '아이폰은 영상이 「파일」 앱에 저장돼요. 열어서 공유 → 비디오 저장을 누르면 사진 앱에 들어가요.') : null,
+    el('p', { className: 'hint' }, 'AI 생성·광고 표시 칸이 보이면 켜 주세요'),
+    el('p', { className: 'hint' }, '예약 추천: ' + slot(i)),
+    x.blog ? el('details', { open: !!s.open, ontoggle: (e) => { st[x.id] = { ...(st[x.id] || {}), open: e.target.open }; save(); } }, el('summary', {}, '블로그 글도 올리기 (선택, 약 2분)'),
+      el('div', { className: 'steps' },
+        btn('블로그 제목 복사', () => said(x.blog.title, '제목 복사됨')),
+        btn('블로그 본문 복사', () => said(x.blog.text, '본문 복사됨 · 글쓰기에 붙여 넣으세요', x.blog.html)),
+        x.blog.tags ? btn('태그 복사', () => said(x.blog.tags, '태그 복사됨')) : null,
+        el('label', {}, el('input', { type: 'checkbox', checked: !!s.blog, onchange: (e) => set('blog', e.target.checked) }), '블로그 글을 올렸어요'),
+        el('p', { className: 'hint' }, s.blog ? '클립의 콘텐츠 링크에서 방금 쓴 블로그 글을 고르세요. 설명과 첫 댓글도 블로그용으로 바뀌었어요.' : '체크하면 클립 설명과 첫 댓글이 블로그용 문구로 바뀌어요.'))) : null,
+    el('details', {}, el('summary', {}, '설명 글 보기'), el('div', { className: 'steps' }, el('pre', {}, desc), btn('설명만 복사', () => said(desc, '설명 복사됨')))),
+    el('label', { className: 'fin' }, el('input', { type: 'checkbox', checked: !!s.done, onchange: (e) => set('done', e.target.checked) }), '네이버에 올렸어요'));
+  return box;
+}
+function draw() {
+  const todo = ITEMS.filter((x) => !(st[x.id] || {}).done);
+  document.getElementById('lead').textContent = todo.length ? '올릴 영상 ' + todo.length + '개 · 하나에 1분이면 끝나요' : ITEMS.length ? '모두 올렸어요' : '아직 올릴 영상이 없어요. 첫 영상을 올리면 여기에 생겨요';
+  const list = document.getElementById('list'); list.replaceChildren(...todo.map((x, i) => card(x, i, i === 0)), ...ITEMS.filter((x) => (st[x.id] || {}).done).map((x) => card(x, 0, false)));
+  document.getElementById('week').hidden = todo.length < 2;
+  document.getElementById('week').style.display = todo.length < 2 ? 'none' : '';
+}
+document.getElementById('all').addEventListener('click', () => { ITEMS.filter((x) => !(st[x.id] || {}).done && x.video).forEach((x, i) => setTimeout(() => down(x.video), i * 1200)); toast('영상을 차례로 저장해요. 여러 파일 저장을 물으면 허용해 주세요'); });
+draw();
+</script>
+</body>
+</html>
